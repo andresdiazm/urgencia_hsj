@@ -66,10 +66,9 @@ body{font-family:"Roboto",system-ui,sans-serif;background:var(--bg);color:var(--
 }
 .card:hover .card-cta{gap:10px;}
 
-.card--espera{--accent:var(--pal);}
 .card--pacientes{--accent:var(--teal);}
 .card--boarding{--accent:var(--bay);}
-.card--entregas{--accent:var(--green);}
+.card--entregas{--accent:var(--green);grid-column:1/-1;max-width:calc(50% - 12px);margin-left:auto;margin-right:auto;width:100%;}
 
 .footer{text-align:center;padding:24px;font-size:.75rem;color:var(--fg3);border-top:1px solid var(--pale);}
 
@@ -112,25 +111,13 @@ body{font-family:"Roboto",system-ui,sans-serif;background:var(--bg);color:var(--
 
 <main class="grid">
 
-  <a class="card card--espera" href="SALA_DE_ESPERA_URL" target="_blank" rel="noopener">
-    <svg class="card-icon" viewBox="0 0 44 44" fill="none" stroke="#4A7FC1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="22" cy="22" r="18"/>
-      <polyline points="22 12 22 22 28 26"/>
-    </svg>
-    <div class="card-title">Sala de espera</div>
-    <p class="card-desc">Monitoreo en tiempo real de pacientes esperando atención. Tiempos de espera, triaje y estado de cada caso.</p>
-    <span class="card-cta">Abrir módulo
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-    </span>
-  </a>
-
   <a class="card card--pacientes" href="./pacientes/" target="_blank" rel="noopener">
     <svg class="card-icon" viewBox="0 0 44 44" fill="none" stroke="#26A69A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="11" r="4"/>
       <path d="M41 21v-2a4 4 0 0 0-3-3.87"/><path d="M28 7.13a4 4 0 0 1 0 7.75"/>
     </svg>
-    <div class="card-title">Pacientes en atención</div>
-    <p class="card-desc">Dashboard de pacientes actualmente en atención: estado, unidad asignada y evolución de indicadores clínicos.</p>
+    <div class="card-title">Gestión de sala de espera</div>
+    <p class="card-desc">Monitoreo de sala de espera y pacientes en atención: tiempos, triaje, estado y evolución de indicadores clínicos.</p>
     <span class="card-cta">Abrir módulo
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
     </span>
