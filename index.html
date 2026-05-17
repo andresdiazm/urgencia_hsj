@@ -4,858 +4,178 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>UEH · Hospital San José</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Condensed:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
 :root{
-  --ink:    #1a1a2e;
-  --ink2:   #3d3d5c;
-  --ink3:   #7c7c9e;
-  --rule:   #e8e8f0;
-  --page:   #f5f5fa;
-  --white:  #ffffff;
-  --red:    #c0392b;
-  --red-t:  rgba(192,57,43,0.08);
-  --blue:   #1a56db;
-  --blue-t: rgba(26,86,219,0.08);
-  --teal:   #0d7377;
-  --teal-t: rgba(13,115,119,0.08);
-  --amber:  #92400e;
-  --amber-t:rgba(146,64,14,0.08);
-  --green:  #166534;
-  --green-t:rgba(22,101,52,0.08);
-  --serif:  'Fraunces', Georgia, serif;
-  --mono:   'Fira Code', monospace;
+  --bay:#1A3A6B;--pal:#4A7FC1;--teal:#26A69A;--green:#558B2F;
+  --pale:#E5E7EB;--bg:#F0F4F8;--card:#fff;--fg1:#1A3A6B;--fg2:#6B7280;--fg3:#94A0AE;
+  --sh-sm:0 1px 4px rgba(26,58,107,.10);
+  --sh-md:0 8px 28px rgba(26,58,107,.16);
+  --r-lg:16px;--tr:180ms ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Roboto",system-ui,sans-serif;background:var(--bg);color:var(--fg1);min-height:100vh;-webkit-font-smoothing:antialiased;}
+
+.site-header{
+  background:var(--bay);
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 1px,transparent 60px);
+  padding:20px 40px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.header-left{display:flex;align-items:center;gap:16px;}
+.eyebrow{font-size:.6875rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);display:block;margin-bottom:3px;}
+.header-name{font-family:"Roboto Condensed",sans-serif;font-size:1.3rem;font-weight:700;letter-spacing:-.02em;color:#fff;}
+.header-meta{text-align:right;color:rgba(255,255,255,.55);font-size:.75rem;line-height:1.6;}
+.header-meta strong{display:block;color:#fff;font-size:.9rem;font-weight:700;}
+
+.hero{text-align:center;padding:56px 24px 40px;}
+.hero-title{font-family:"Roboto Condensed",sans-serif;font-size:2rem;font-weight:900;color:var(--bay);letter-spacing:-.02em;margin-bottom:10px;}
+.hero-sub{font-size:1rem;color:var(--fg2);max-width:480px;margin:0 auto;}
+
+.grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:24px;max-width:820px;margin:0 auto;padding:0 24px 64px;
 }
 
-body{font-family:var(--mono);background:var(--page);color:var(--ink);min-height:100vh;font-size:13px;line-height:1.5}
-
-
-/* ── FOOTER ─────────────────────────── */
-.app-footer{
-  border-top:1px solid var(--rule);
-  padding:20px 28px;
-  display:flex;align-items:center;justify-content:space-between;
-  background:var(--white);
-  margin-top:8px;
-}
-.footer-info{font-size:10px;color:var(--ink3);letter-spacing:.4px}
-.btn-wipe-footer{
-  font-family:var(--mono);font-size:11px;
-  background:none;border:1px solid var(--rule);
-  border-radius:6px;padding:7px 16px;
-  color:var(--ink3);cursor:pointer;
-  transition:all .2s;
-}
-.btn-wipe-footer:hover{border-color:var(--red);color:var(--red);background:var(--red-t)}
-
-/* ── HEADER ─────────────────────────── */
-.hdr{
-  background:var(--ink);
-  color:var(--white);
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 28px;
-  position:sticky;top:0;z-index:100;
-  min-height:56px;gap:16px;
-}
-.hdr-brand{display:flex;align-items:center;gap:12px}
-.hdr-logo{
-  font-family:var(--serif);font-size:18px;font-weight:700;
-  letter-spacing:-0.5px;
-  border-right:1px solid rgba(255,255,255,0.15);
-  padding-right:14px;color:var(--white);
-}
-.hdr-sub{font-size:10px;color:rgba(255,255,255,0.45);letter-spacing:1px;text-transform:uppercase}
-
-.tab-bar{display:flex;align-items:stretch;height:56px}
-.tab{
-  background:none;border:none;cursor:pointer;
-  font-family:var(--mono);font-size:12px;
-  color:rgba(255,255,255,0.45);
-  padding:0 22px;
-  border-bottom:2px solid transparent;
-  transition:color .15s,border-color .15s;
-  letter-spacing:0.3px;
-}
-.tab:hover{color:rgba(255,255,255,.75)}
-.tab.on{color:var(--white);border-bottom-color:var(--white)}
-
-.hdr-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.pill-count{
-  font-family:var(--mono);font-size:11px;
-  background:rgba(255,255,255,0.08);
-  border:1px solid rgba(255,255,255,0.15);
-  border-radius:20px;padding:4px 12px;
-  color:rgba(255,255,255,0.6);
-}
-.pill-count b{color:var(--white)}
-.btn-wipe{
-  font-family:var(--mono);font-size:11px;
-  background:none;border:1px solid rgba(255,255,255,0.2);
-  border-radius:6px;padding:6px 14px;
-  color:rgba(255,255,255,0.5);cursor:pointer;
-  transition:all .15s;
-}
-.btn-wipe:hover{border-color:#e74c3c;color:#e74c3c;background:rgba(231,76,60,0.1)}
-
-/* ── PANELS ─────────────────────────── */
-.panel{display:none}
-.panel.on{display:block}
-.wrap{max-width:1280px;margin:0 auto;padding:28px 24px 48px}
-
-/* ── CARDS ──────────────────────────── */
 .card{
-  background:var(--white);
-  border:1px solid var(--rule);
-  border-radius:12px;
-  box-shadow:0 1px 4px rgba(0,0,0,0.05);
+  background:var(--card);border:1px solid rgba(26,58,107,.07);
+  border-radius:var(--r-lg);box-shadow:var(--sh-sm);
+  padding:36px 32px 28px;
+  display:flex;flex-direction:column;
+  text-decoration:none;
+  transition:box-shadow var(--tr),transform var(--tr);
+  position:relative;overflow:hidden;
 }
-.card-hd{
-  padding:16px 20px 14px;
-  border-bottom:1px solid var(--rule);
-  display:flex;align-items:center;justify-content:space-between;
+.card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  border-radius:var(--r-lg) var(--r-lg) 0 0;
+  background:var(--accent,var(--bay));
 }
-.card-ttl{
-  font-family:var(--serif);font-size:15px;font-weight:600;
-  color:var(--ink);letter-spacing:-0.2px;
+.card:hover{box-shadow:var(--sh-md);transform:translateY(-3px);}
+
+.card-icon{width:44px;height:44px;margin-bottom:20px;opacity:.85;}
+.card-title{font-family:"Roboto Condensed",sans-serif;font-size:1.35rem;font-weight:900;color:var(--bay);letter-spacing:-.01em;margin-bottom:8px;}
+.card-desc{font-size:.9rem;color:var(--fg2);line-height:1.55;flex:1;margin-bottom:24px;}
+.card-cta{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.8125rem;font-weight:700;color:var(--accent,var(--bay));
+  letter-spacing:.04em;text-transform:uppercase;
+  transition:gap var(--tr);
 }
-.card-sub{font-size:10px;color:var(--ink3);letter-spacing:0.5px;text-transform:uppercase;margin-top:1px}
-.card-bd{padding:18px 20px}
+.card:hover .card-cta{gap:10px;}
 
-/* ── CAPTURE LAYOUT ──────────────────── */
-.cap-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
-@media(max-width:760px){.cap-grid{grid-template-columns:1fr}}
+.card--espera{--accent:var(--pal);}
+.card--pacientes{--accent:var(--teal);}
+.card--boarding{--accent:var(--bay);}
+.card--entregas{--accent:var(--green);}
 
-textarea{
-  width:100%;min-height:240px;resize:vertical;
-  background:var(--page);border:1px solid var(--rule);
-  border-radius:8px;padding:14px;
-  font-family:var(--mono);font-size:11.5px;line-height:1.7;
-  color:var(--ink2);outline:none;
-  transition:border-color .15s,box-shadow .15s;
-}
-textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,86,219,.08)}
-textarea::placeholder{color:var(--ink3);opacity:.6}
+.footer{text-align:center;padding:24px;font-size:.75rem;color:var(--fg3);border-top:1px solid var(--pale);}
 
-.btn-go{
-  width:100%;margin-top:10px;
-  background:var(--ink);color:var(--white);
-  border:none;border-radius:8px;padding:12px;
-  font-family:var(--mono);font-size:12px;font-weight:500;
-  cursor:pointer;letter-spacing:0.3px;
-  transition:background .15s,transform .1s;
-}
-.btn-go:hover{background:var(--blue)}
-.btn-go:active{transform:scale(.98)}
-
-.fb{margin-top:10px;padding:10px 14px;border-radius:7px;font-size:11px;display:none}
-.fb.ok {background:var(--green-t);border:1px solid rgba(22,101,52,.2);color:var(--green)}
-.fb.err{background:var(--red-t);  border:1px solid rgba(192,57,43,.2);color:var(--red)}
-
-/* EXTRACTED */
-.ext-empty{font-size:11px;color:var(--ink3);text-align:center;padding:40px 0}
-.ext-label{font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:3px}
-.ext-val{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--ink);line-height:1}
-.ext-formula{font-size:10px;color:var(--ink3);margin-top:3px}
-.ext-row{display:flex;gap:12px;margin-bottom:12px}
-.ext-box{flex:1;background:var(--page);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
-.ext-box.hi-blue{background:var(--blue-t);border-color:rgba(26,86,219,.25)}
-.ext-box.hi-blue .ext-val{color:var(--blue)}
-.ext-box.hi-teal{background:var(--teal-t);border-color:rgba(13,115,119,.25)}
-.ext-box.hi-teal .ext-val{color:var(--teal)}
-.ext-box.hi-red{background:var(--red-t);border-color:rgba(192,57,43,.25)}
-.ext-box.hi-red .ext-val{color:var(--red)}
-.ext-turno{font-size:11px;color:var(--ink3);padding-bottom:12px;border-bottom:1px solid var(--rule);margin-bottom:14px}
-
-/* ── TABLE ──────────────────────────── */
-.tbl-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:12px}
-thead tr{border-bottom:2px solid var(--rule)}
-th{
-  font-size:10px;color:var(--ink3);text-transform:uppercase;
-  letter-spacing:.7px;padding:8px 14px;text-align:left;white-space:nowrap;
-}
-td{padding:10px 14px;border-bottom:1px solid var(--page);color:var(--ink2)}
-tbody tr:last-child td{border-bottom:none}
-tbody tr:hover td{background:var(--page)}
-tbody tr.latest td{color:var(--blue)}
-.tag{
-  display:inline-block;padding:2px 9px;border-radius:20px;
-  font-size:10px;font-weight:500;
-}
-.tag.g{background:var(--green-t);color:var(--green)}
-.tag.r{background:var(--red-t);color:var(--red)}
-.tag.a{background:var(--amber-t);color:var(--amber)}
-.del-btn{
-  background:none;border:none;cursor:pointer;
-  color:var(--rule);font-size:13px;padding:2px 6px;
-  border-radius:4px;transition:all .15s;
-}
-.del-btn:hover{color:var(--red);background:var(--red-t)}
-
-
-/* ── FILTRO TURNO ────────────────────── */
-.filter-bar{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap;}
-.filter-label{font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:.8px;margin-right:4px;}
-.btn-turno{
-  font-family:var(--mono);font-size:11px;font-weight:500;
-  background:var(--white);border:1px solid var(--rule);
-  border-radius:6px;padding:6px 14px;
-  color:var(--ink3);cursor:pointer;transition:all .15s;
-}
-.btn-turno:hover{border-color:var(--blue);color:var(--blue);}
-.btn-turno.active{background:var(--ink);border-color:var(--ink);color:var(--white);}
-/* ── CHARTS PANEL ────────────────────── */
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
-@media(max-width:900px){.g3,.g2{grid-template-columns:1fr}}
-
-.cw{position:relative;width:100%;height:185px}
-.cw.tall{height:340px}
-
-.corr-foot{
-  display:flex;justify-content:space-between;
-  margin-top:6px;padding:0 2px;
-}
-.corr-foot span{font-size:10px;color:var(--ink3)}
-.corr-leg{
-  display:flex;gap:18px;flex-wrap:wrap;
-  margin-top:12px;font-size:10px;color:var(--ink3);
-}
-.cl{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
-
-.empty-charts{text-align:center;padding:80px 20px;color:var(--ink3)}
-.empty-charts .ei{font-family:var(--serif);font-size:36px;font-style:italic;color:var(--ink);opacity:.15;margin-bottom:12px}
-.empty-charts p{font-size:12px}
-
-@keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:600px){
-  .hdr{padding:0 16px;flex-wrap:wrap;min-height:auto;gap:0}
-  .tab-bar{height:44px}
-  .tab{padding:0 14px;font-size:11px}
-  .wrap{padding:16px 16px 40px}
-  .pill-count,.btn-wipe{font-size:10px}
+  .grid{grid-template-columns:1fr;}
+  .site-header{flex-direction:column;align-items:flex-start;}
+  .header-meta{text-align:left;}
+  .hero{padding:40px 20px 28px;}
 }
 </style>
 </head>
 <body>
 
-<header class="hdr">
-  <div class="hdr-brand">
-    <div class="hdr-logo">UEH</div>
+<header class="site-header">
+  <div class="header-left">
+    <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+      <circle cx="26" cy="26" r="25" fill="#E53935"/>
+      <circle cx="26" cy="26" r="20" fill="#1565C0"/>
+      <polygon points="26,13 27.9,18.8 34,18.8 29.1,22.3 31,28.1 26,24.6 21,28.1 22.9,22.3 18,18.8 24.1,18.8" fill="white"/>
+      <line x1="14" y1="40" x2="18" y2="40" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="21" y1="40" x2="25" y2="40" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="28" y1="40" x2="32" y2="40" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="35" y1="40" x2="39" y2="40" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
     <div>
-      <div style="font-size:12px;color:rgba(255,255,255,.8);font-family:var(--serif);font-weight:300">Hospital San José</div>
-      <div class="hdr-sub">Gestión Clínica · Monitoreo de Urgencias</div>
+      <span class="eyebrow">Urgencias · SGC</span>
+      <span class="header-name">UEH — Hospital San José</span>
     </div>
   </div>
-
-  <nav class="tab-bar">
-    <button class="tab on" onclick="go('cap',this)">① Captura</button>
-    <button class="tab"    onclick="go('grf',this)">② Gráficos</button>
-  </nav>
-
-  <div class="hdr-right">
-    <div class="pill-count">Turnos: <b id="cnt">0</b></div>
-    <span id="sync-status" style="display:none;align-items:center;gap:6px;font-size:11px;color:rgba(255,255,255,.5);font-family:var(--mono)">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="animation:spin 1s linear infinite"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-      sincronizando
-    </span>
+  <div class="header-meta">
+    <strong id="clock">--:--</strong>
+    <span id="date-label">cargando...</span>
   </div>
 </header>
 
-<!-- ═══ PANEL CAPTURA ═══════════════════════════════════ -->
-<div class="panel on" id="p-cap">
-<div class="wrap">
+<section class="hero">
+  <h1 class="hero-title">Portal de Gestión de Urgencias</h1>
+  <p class="hero-sub">Accede a los módulos de monitoreo y gestión del servicio de urgencias.</p>
+</section>
 
-  <div class="cap-grid">
+<main class="grid">
 
-    <!-- PEGAR REPORTE -->
-    <div class="card">
-      <div class="card-hd">
-        <div>
-          <div class="card-ttl">Reporte de turno</div>
-          <div class="card-sub">Pegar mensaje WhatsApp</div>
-        </div>
-      </div>
-      <div class="card-bd">
-        <textarea id="txt" placeholder="Pegar aquí el mensaje completo del reporte de enfermería...&#10;&#10;Ej:&#10;Reporte de Enfermería Urgencia HSJ&#10;Turno A 16-Abril  reporte 07:30 hrs.&#10;🚨 Pacientes en Espera de Atención: 45&#10;🅰️ Pacientes en Proceso de Atención: 9&#10;🚨 UNIDADES UTILIZADAS EN ATENCIÓN: 71&#10;(62 hospitalizados)&#10;..."></textarea>
-        <button class="btn-go" onclick="proc()">▶ &nbsp;Procesar reporte</button>
-        <div class="fb" id="fb"></div>
-      </div>
-    </div>
+  <a class="card card--espera" href="SALA_DE_ESPERA_URL" target="_blank" rel="noopener">
+    <svg class="card-icon" viewBox="0 0 44 44" fill="none" stroke="#4A7FC1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="22" cy="22" r="18"/>
+      <polyline points="22 12 22 22 28 26"/>
+    </svg>
+    <div class="card-title">Sala de espera</div>
+    <p class="card-desc">Monitoreo en tiempo real de pacientes esperando atención. Tiempos de espera, triaje y estado de cada caso.</p>
+    <span class="card-cta">Abrir módulo
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </span>
+  </a>
 
-    <!-- VALORES EXTRAÍDOS -->
-    <div class="card">
-      <div class="card-hd">
-        <div>
-          <div class="card-ttl">Valores extraídos</div>
-          <div class="card-sub">Variables + KPIs calculados</div>
-        </div>
-      </div>
-      <div class="card-bd" id="ext">
-        <div class="ext-empty">Procese un reporte para ver los valores</div>
-      </div>
-    </div>
+  <a class="card card--pacientes" href="./pacientes/" target="_blank" rel="noopener">
+    <svg class="card-icon" viewBox="0 0 44 44" fill="none" stroke="#26A69A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="11" r="4"/>
+      <path d="M41 21v-2a4 4 0 0 0-3-3.87"/><path d="M28 7.13a4 4 0 0 1 0 7.75"/>
+    </svg>
+    <div class="card-title">Pacientes en atención</div>
+    <p class="card-desc">Dashboard de pacientes actualmente en atención: estado, unidad asignada y evolución de indicadores clínicos.</p>
+    <span class="card-cta">Abrir módulo
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </span>
+  </a>
 
-  </div>
+  <a class="card card--boarding" href="BOARDING_URL" target="_blank" rel="noopener">
+    <svg class="card-icon" viewBox="0 0 44 44" fill="none" stroke="#1A3A6B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 18L22 6l14 12v18a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z"/>
+      <polyline points="17 40 17 26 27 26 27 40"/>
+    </svg>
+    <div class="card-title">Boarding</div>
+    <p class="card-desc">Gestión de boarding: pacientes en espera de cama hospitalaria, tiempos, unidades destino y asignaciones realizadas.</p>
+    <span class="card-cta">Abrir módulo
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </span>
+  </a>
 
-  <!-- TABLA -->
-  <div class="card">
-    <div class="card-hd">
-      <div>
-        <div class="card-ttl">Registro de turnos</div>
-        <div class="card-sub">Histórico completo · último destacado</div>
-      </div>
-    </div>
-    <div class="card-bd" style="padding-top:0">
-      <div class="tbl-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th><th>Fecha</th><th>Turno</th><th>Hora</th>
-              <th>Espera</th><th>Atención</th><th>Hosp.</th>
-              <th>Presión Camas</th><th>Ratio Ambul.</th>
-              <th>Estado</th><th></th>
-            </tr>
-          </thead>
-          <tbody id="tbody">
-            <tr><td colspan="9" style="text-align:center;padding:28px;color:var(--ink3)">Sin registros</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
+  <a class="card card--entregas" href="./entregas/" target="_blank" rel="noopener">
+    <svg class="card-icon" viewBox="0 0 44 44" fill="none" stroke="#558B2F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 4H8a2 2 0 0 0-2 2v32a2 2 0 0 0 2 2h28a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-6"/>
+      <rect x="14" y="2" width="16" height="6" rx="2"/>
+      <line x1="14" y1="20" x2="30" y2="20"/>
+      <line x1="14" y1="28" x2="24" y2="28"/>
+    </svg>
+    <div class="card-title">Entregas de turno</div>
+    <p class="card-desc">Registro y análisis de entregas de turno. Captura de reportes, tendencias por turno (A/B/C/D) e indicadores históricos.</p>
+    <span class="card-cta">Abrir módulo
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </span>
+  </a>
 
-</div>
-</div>
+</main>
 
-<!-- ═══ PANEL GRÁFICOS ══════════════════════════════════ -->
-<div class="panel" id="p-grf">
-<div class="wrap">
-
-  <div id="g-empty" class="empty-charts">
-    <div class="ei">∅</div>
-    <p>Registre al menos un turno en la pestaña Captura</p>
-  </div>
-
-  <div id="g-body" style="display:none">
-
-    <div class="filter-bar">
-      <span class="filter-label">Filtrar turno:</span>
-      <button class="btn-turno active" onclick="setTurno('todos',this)">Todos</button>
-      <button class="btn-turno" onclick="setTurno('A',this)">Turno A</button>
-      <button class="btn-turno" onclick="setTurno('B',this)">Turno B</button>
-      <button class="btn-turno" onclick="setTurno('C',this)">Turno C</button>
-      <button class="btn-turno" onclick="setTurno('D',this)">Turno D</button>
-    </div>
-
-    <!-- FILA 1: 3 variables brutas -->
-    <div class="g3">
-      <div class="card">
-        <div class="card-hd"><div class="card-ttl">Pacientes en Espera</div></div>
-        <div class="card-bd"><div class="cw"><canvas id="cE"></canvas></div></div>
-      </div>
-      <div class="card">
-        <div class="card-hd"><div class="card-ttl">Pacientes en Atención</div></div>
-        <div class="card-bd"><div class="cw"><canvas id="cA"></canvas></div></div>
-      </div>
-      <div class="card">
-        <div class="card-hd"><div class="card-ttl">Hospitalizados (Boarding)</div></div>
-        <div class="card-bd"><div class="cw"><canvas id="cH"></canvas></div></div>
-      </div>
-    </div>
-
-    <!-- FILA 2: 2 KPIs -->
-    <div class="g2">
-      <div class="card">
-        <div class="card-hd">
-          <div>
-            <div class="card-ttl">Presión de Camas</div>
-            <div class="card-sub">Espera / Hospitalizados · corte = 1.0</div>
-          </div>
-        </div>
-        <div class="card-bd"><div class="cw"><canvas id="cP"></canvas></div></div>
-      </div>
-      <div class="card">
-        <div class="card-hd">
-          <div>
-            <div class="card-ttl">Ratio Ambulatorio</div>
-            <div class="card-sub">Atención / Espera · corte = 1.0</div>
-          </div>
-        </div>
-        <div class="card-bd"><div class="cw"><canvas id="cR"></canvas></div></div>
-      </div>
-    </div>
-
-    <!-- CORRELACIÓN -->
-    <div class="card">
-      <div class="card-hd">
-        <div>
-          <div class="card-ttl">Correlación · Presión de Camas vs Ratio Ambulatorio</div>
-          <div class="card-sub">Cada punto = un turno · corte X=1 / Y=1 · último en rojo</div>
-        </div>
-      </div>
-      <div class="card-bd">
-        <div class="cw tall"><canvas id="cC"></canvas></div>
-        <div class="corr-foot">
-          <span>← Baja presión de camas</span>
-          <span>Alta presión de camas →</span>
-        </div>
-        <div class="corr-leg">
-          <span><span class="cl" style="background:rgba(22,101,52,.2);border:1px solid rgba(22,101,52,.3)"></span>Óptimo (X&lt;1, Y&gt;1)</span>
-          <span><span class="cl" style="background:rgba(192,57,43,.15);border:1px solid rgba(192,57,43,.3)"></span>Crítico (X&gt;1, Y&lt;1)</span>
-          <span><span class="cl" style="background:#e8e8f0;border:1px solid #d0d0e0"></span>Intermedio</span>
-          <span><span class="cl" style="background:var(--blue);border-radius:50%"></span>Turnos anteriores</span>
-          <span><span class="cl" style="background:var(--red);border-radius:50%"></span>Último turno</span>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</div>
-</div>
+<footer class="footer">
+  UEH · Hospital San José · Sistema de Gestión de Calidad
+</footer>
 
 <script>
-'use strict';
-// ── ESTADO ────────────────────────────────────────────────────────
-let R = [];
-let CH = {};
-const API = 'https://api.sheetbest.com/sheets/eb3fe940-e9eb-47aa-b97a-02cca910b39e';
-
-// ── INDICADOR DE CARGA ────────────────────────────────────────────
-function setLoading(on){
-  const el = document.getElementById('sync-status');
-  if(el) el.style.display = on ? 'inline-flex' : 'none';
+function updateClock(){
+  var n=new Date();
+  document.getElementById("clock").textContent=n.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit"});
+  document.getElementById("date-label").textContent=n.toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"});
 }
-
-// ── TABS ──────────────────────────────────────────────────────────
-function go(id, btn){
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
-  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
-  document.getElementById('p-'+id).classList.add('on');
-  btn.classList.add('on');
-  if(id==='grf') drawCharts();
-}
-
-// ── PARSE ─────────────────────────────────────────────────────────
-function proc(){
-  const raw = document.getElementById('txt').value.trim();
-  if(!raw) return flash('Pegue un reporte antes de procesar.', false);
-
-  // ── Extraer Turno (A/B/C/D), Fecha (DD-MM) y Hora (HH:MM) ──
-  // Cubre: "Turno C  26- 04", "Turno B 25-4", "Turno A 16-Abril", "Turno D 15/4"
-  // Paso 1: extraer letra de turno
-  const tmLetra = raw.match(/[Tt]urno\s+([A-Da-d])/);
-  const letraTurno = tmLetra ? tmLetra[1].toUpperCase() : '?';
-
-  // Paso 2: extraer fecha — buscar DD separador MM (con espacios libres) o DD-NombreMes
-  //   \d{1,2}\s*[-\/]\s*\d{1,2}   → 26-04, 26- 04, 25-4, 26/04
-  //   \d{1,2}[-\/][A-Za-z]+          → 16-Abril, 14-Mar
-  const tmFecha = raw.match(/[Tt]urno\s+[A-Da-d]\s+(\d{1,2})\s*[-\/]\s*(\d{1,2}|[A-Za-záéíóúÁÉÍÓÚ]+)/);
-  const MESES = {ene:'01',feb:'02',mar:'03',abr:'04',may:'05',jun:'06',
-                 jul:'07',ago:'08',sep:'09',oct:'10',nov:'11',dic:'12',
-                 enero:'01',febrero:'02',marzo:'03',abril:'04',mayo:'05',
-                 junio:'06',julio:'07',agosto:'08',septiembre:'09',
-                 octubre:'10',noviembre:'11',diciembre:'12'};
-  let fecha = '??-??';
-  if(tmFecha){
-    const dd  = tmFecha[1].padStart(2,'0');
-    const raw2 = tmFecha[2];
-    let mm;
-    if(/^\d+$/.test(raw2)){
-      mm = raw2.padStart(2,'0');
-    } else {
-      const k = raw2.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-      mm = MESES[k] || MESES[k.slice(0,3)] || raw2;
-    }
-    fecha = `${dd}-${mm}`;
-  }
-
-  // Paso 3: extraer hora — tolera múltiples espacios y asteriscos
-  // Cubre: "reporte 07:00", "reporte  07:00 hrs", "reporte*07:00hrs"
-  const hmMatch = raw.match(/reporte[\s:*]*([\d]{1,2}[:\.,][\d]{2})\s*hrs?/i);
-  const hora = hmMatch ? hmMatch[1].replace(/[,\.]/,':') : '??:??';
-
-  const label = `T${letraTurno} ${fecha} ${hora}`;
-
-  // Variables clave
-  const espera   = xn(raw, /[Pp]acientes\s+en\s+[Ee]spera\s+de\s+[Aa]tenci[oó]n[\s:*]*(\d+)/);
-  const atencion = xn(raw, /[Pp]acientes\s+en\s+[Pp]roceso\s+de\s+[Aa]tenci[oó]n[\s:*]*(\d+)/);
-  const hosp     = xn(raw, /\(\s*(\d+)\s*hospitalizados?\s*\)/i);
-
-  if(espera===null||atencion===null||hosp===null)
-    return flash(`No se extrajeron todos los datos — Espera:${espera} Atención:${atencion} Hosp:${hosp}`, false);
-
-  const presion = +(espera/hosp).toFixed(2);
-  const ratio   = +(atencion/espera).toFixed(2);
-  const rec = {label,letraTurno,fecha,hora,espera,atencion,hosp,presion,ratio,ts:Date.now()};
-
-  R.push(rec);
-  document.getElementById('txt').value = '';
-  const newest2 = [...R].sort((a,b)=>sortKey(b)-sortKey(a))[0];
-  showExt(newest2);
-  renderTbl();
-  flash(`✓ Registrado — ${label}`, true);
-  persist(rec);  // guardar en la nube (async)
-}
-
-function xn(t, rx){ const m=t.match(rx); return m?parseInt(m[1]):null; }
-
-async function persist(rec){
-  // Guardar nuevo registro en Sheet.best
-  setLoading(true);
-  try{
-    await fetch(API, {
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({
-        ts: String(rec.ts), label: rec.label,
-        letraTurno: rec.letraTurno, fecha: rec.fecha, hora: rec.hora,
-        espera: rec.espera, atencion: rec.atencion, hosp: rec.hosp,
-        presion: parseFloat(rec.presion.toFixed(2)),
-        ratio:   parseFloat(rec.ratio.toFixed(2))
-      })
-    });
-  }catch(e){ flash('⚠ Error al guardar en la nube: '+e.message, false); }
-  setLoading(false);
-  document.getElementById('cnt').textContent = R.length;
-}
-
-async function loadFromCloud(){
-  setLoading(true);
-  try{
-    const res = await fetch(API);
-    const data = await res.json();
-    const toNum = v => Number(String(v).replace(',','.'));
-    R = data.map(row=>({
-      ts:         Number(row.ts),
-      label:      row.label      || '',
-      letraTurno: row.letraTurno || '?',
-      fecha:      row.fecha      || '??-??',
-      hora:       String(row.hora||'??:??').padStart(5,'0').replace(/^(\d):/, '0$1:'),
-      espera:     toNum(row.espera),
-      atencion:   toNum(row.atencion),
-      hosp:       toNum(row.hosp),
-      presion:    toNum(row.presion),
-      ratio:      toNum(row.ratio)
-    })).filter(r=>!isNaN(r.espera) && r.espera > 0);
-  }catch(e){ flash('⚠ Error al cargar datos: '+e.message, false); }
-  setLoading(false);
-  document.getElementById('cnt').textContent = R.length;
-  if(R.length){
-    renderTbl();
-    const newest = [...R].sort((a,b)=>sortKey(b)-sortKey(a))[0];
-    showExt(newest);
-  }
-}
-
-// ── FEEDBACK ─────────────────────────────────────────────────────
-function flash(msg, ok){
-  const el=document.getElementById('fb');
-  el.textContent=msg; el.className='fb '+(ok?'ok':'err');
-  el.style.display='block';
-  if(ok) setTimeout(()=>el.style.display='none',4000);
-}
-
-// ── EXTRACTED PANEL ───────────────────────────────────────────────
-function showExt(r){
-  const pHi = r.presion>=1 ? 'hi-red' : '';
-  const rHi = r.ratio<1    ? 'hi-red' : 'hi-teal';
-  document.getElementById('ext').innerHTML = `
-    <div class="ext-turno" style="display:flex;gap:18px;align-items:baseline">
-      <span><span style="font-size:9px;color:var(--ink3);text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:1px">Turno</span><strong style="font-family:var(--serif);font-size:18px;font-weight:700">${r.letraTurno||'?'}</strong></span>
-      <span><span style="font-size:9px;color:var(--ink3);text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:1px">Fecha</span><strong style="font-size:14px">${r.fecha||'??-??'}</strong></span>
-      <span><span style="font-size:9px;color:var(--ink3);text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:1px">Hora</span><strong style="font-size:14px">${r.hora||'??:??'}</strong></span>
-    </div>
-    <div class="ext-row">
-      <div class="ext-box">
-        <div class="ext-label">En Espera</div>
-        <div class="ext-val">${r.espera}</div>
-        <div class="ext-formula">pacientes</div>
-      </div>
-      <div class="ext-box">
-        <div class="ext-label">En Atención</div>
-        <div class="ext-val">${r.atencion}</div>
-        <div class="ext-formula">pacientes</div>
-      </div>
-      <div class="ext-box">
-        <div class="ext-label">Hospitalizados</div>
-        <div class="ext-val">${r.hosp}</div>
-        <div class="ext-formula">boarding</div>
-      </div>
-    </div>
-    <div class="ext-row" style="margin-bottom:0">
-      <div class="ext-box ${pHi}">
-        <div class="ext-label">Presión Camas</div>
-        <div class="ext-val">${r.presion.toFixed(2)}</div>
-        <div class="ext-formula">${r.espera} ÷ ${r.hosp}</div>
-      </div>
-      <div class="ext-box ${rHi}">
-        <div class="ext-label">Ratio Ambulatorio</div>
-        <div class="ext-val">${r.ratio.toFixed(2)}</div>
-        <div class="ext-formula">${r.atencion} ÷ ${r.espera}</div>
-      </div>
-    </div>`;
-}
-
-// ── SORT KEY: convierte fecha DD-MM y hora HH:MM a valor numérico comparable
-function sortKey(r){
-  try {
-    // fecha puede ser "26-04", "27-4", "25-4" — parseInt maneja sin cero
-    const parts = (r.fecha||'01-01').split('-');
-    const dd = parseInt(parts[0]||1, 10);
-    const mm = parseInt(parts[1]||1, 10);
-    const hparts = (r.hora||'00:00').split(':');
-    const hh = parseInt(hparts[0]||0, 10);
-    const mi = parseInt(hparts[1]||0, 10);
-    return new Date(2025, mm-1, dd, hh, mi).getTime();
-  } catch(e){ return 0; }
-}
-
-// ── TABLE ─────────────────────────────────────────────────────────
-function renderTbl(){
-  persist();
-  const tb = document.getElementById('tbody');
-  if(!R.length){
-    tb.innerHTML='<tr><td colspan="10" style="text-align:center;padding:28px;color:var(--ink3)">Sin registros</td></tr>';
-    return;
-  }
-  // Ordenar por fecha+hora del reporte, más reciente primero
-  const sorted = [...R].sort((a,b) => sortKey(b) - sortKey(a));
-  // El más reciente por fecha de reporte
-  const maxKey = sortKey(sorted[0]);
-
-  tb.innerHTML = sorted.map((r,i)=>{
-    const last = sortKey(r) === maxKey;
-    const pTag = r.presion>=1?'r':r.presion>=0.8?'a':'g';
-    const rTag = r.ratio>=1?'g':r.ratio>=0.5?'a':'r';
-    const st = r.presion<1&&r.ratio>=1 ? '<span class="tag g">Óptimo</span>'
-             : r.presion>=1&&r.ratio<1 ? '<span class="tag r">Crítico</span>'
-             : '<span class="tag a">Intermedio</span>';
-    return `<tr class="${last?'latest':''}">
-      <td>${sorted.length-i}</td>
-      <td style="font-weight:500">${r.fecha||r.label}${last?' ★':''}</td>
-      <td>${r.letraTurno||'?'}</td>
-      <td>${r.hora||'??:??'}</td>
-      <td>${r.espera}</td><td>${r.atencion}</td><td>${r.hosp}</td>
-      <td><span class="tag ${pTag}">${r.presion.toFixed(2)}</span></td>
-      <td><span class="tag ${rTag}">${r.ratio.toFixed(2)}</span></td>
-      <td>${st}</td>
-      <td><button class="del-btn" onclick="del(${r.ts})">✕</button></td>
-    </tr>`;
-  }).join('');
-}
-
-async function del(ts){
-  if(!confirm('¿Eliminar este registro?')) return;
-  R = R.filter(r=>r.ts!==ts);
-  renderTbl();
-  setLoading(true);
-  try{
-    await fetch(API+'/ts/'+ts, { method:'DELETE' });
-  }catch(e){ flash('⚠ Error al eliminar en la nube', false); }
-  setLoading(false);
-  document.getElementById('cnt').textContent = R.length;
-}
-
-// ── WIPE ──────────────────────────────────────────────────────────
-async function wipeAll(){
-  if(!confirm('¿Borrar TODOS los registros? Esta acción no se puede deshacer.')) return;
-  R=[];
-  document.getElementById('cnt').textContent=0;
-  document.getElementById('ext').innerHTML='<div class="ext-empty">Procese un reporte para ver los valores</div>';
-  renderTbl();
-  Object.values(CH).forEach(c=>{try{c.destroy();}catch(e){}});
-  CH={};
-  document.getElementById('g-body').style.display='none';
-  document.getElementById('g-empty').style.display='block';
-  setLoading(true);
-  try{
-    await fetch(API+'/all', { method:'DELETE' });
-  }catch(e){ flash('⚠ Error al borrar en la nube', false); }
-  setLoading(false);
-}
-
-// ── CHARTS ────────────────────────────────────────────────────────
-let activeTurno = 'todos';
-
-function setTurno(t, btn){
-  activeTurno = t;
-  document.querySelectorAll('.btn-turno').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  drawCharts();
-}
-
-const PALETTE={
-  espera:'#c0392b', atencion:'#1a56db', hosp:'#92400e', presion:'#0d7377', ratio:'#166534'
-};
-
-function hex2rgba(h,a){
-  const r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);
-  return `rgba(${r},${g},${b},${a})`;
-}
-
-function drawCharts(){
-  if(!R.length) return;
-  document.getElementById('g-empty').style.display='none';
-  document.getElementById('g-body').style.display='block';
-
-  // Ordenar cronológicamente y filtrar por turno activo
-  let sorted = [...R].sort((a,b) => sortKey(a) - sortKey(b));
-  if(activeTurno !== 'todos'){
-    sorted = sorted.filter(r => (r.letraTurno||'?') === activeTurno);
-  }
-  if(!sorted.length){
-    ['cE','cA','cH','cP','cR','cC'].forEach(id=>{ if(CH[id]) CH[id].destroy(); });
-    return;
-  }
-
-  // Eje X: solo fecha DD-MM, sin letra de turno
-  const labels = sorted.map(r => {
-    const parts = (r.fecha||'??-??').split('-');
-    const dd = (parts[0]||'?').padStart(2,'0');
-    const mm = (parts[1]||'?').padStart(2,'0');
-    return dd + '-' + mm;
-  });
-
-  line('cE', labels, sorted.map(r=>r.espera),   PALETTE.espera);
-  line('cA', labels, sorted.map(r=>r.atencion), PALETTE.atencion);
-  line('cH', labels, sorted.map(r=>r.hosp),     PALETTE.hosp);
-  line('cP', labels, sorted.map(r=>r.presion),  PALETTE.presion, 1);
-  line('cR', labels, sorted.map(r=>r.ratio),    PALETTE.ratio,   1);
-  corr('cC', sorted);
-}
-
-function line(id, labels, data, color, cut){
-  if(CH[id]) CH[id].destroy();
-  const n=data.length;
-  const ds=[{
-    data, borderColor:color,
-    backgroundColor:hex2rgba(color,.06),
-    borderWidth:2,
-    pointRadius:data.map((_,i)=>i===n-1?7:4),
-    pointBackgroundColor:data.map((_,i)=>i===n-1?'#c0392b':color),
-    pointBorderColor:    data.map((_,i)=>i===n-1?'#922b21':color),
-    pointBorderWidth:1.5, tension:.3, fill:true,
-  }];
-  if(cut!==undefined) ds.push({
-    data:new Array(n).fill(cut),
-    borderColor:'rgba(192,57,43,.28)',
-    borderDash:[5,4],borderWidth:1.5,
-    pointRadius:0,fill:false,
-  });
-  CH[id]=new Chart(document.getElementById(id).getContext('2d'),{
-    type:'line',
-    data:{labels,datasets:ds},
-    options:{
-      responsive:true,maintainAspectRatio:false,animation:{duration:300},
-      plugins:{legend:{display:false}},
-      scales:{
-        x:{type:'category',
-          ticks:{color:'#7c7c9e',font:{size:9,family:'Fira Code'},maxRotation:40},
-          grid:{color:'#f0f0f6'}},
-        y:{ticks:{color:'#7c7c9e',font:{size:10,family:'Fira Code'}},
-          grid:{color:'#f0f0f6'}}
-      }
-    }
-  });
-}
-
-// CUADRANTES
-const QP={
-  id:'qp',
-  beforeDraw(chart){
-    const{ctx,chartArea:{left,right,top,bottom},scales}=chart;
-    if(!scales.x||!scales.y) return;
-    const cx=scales.x.getPixelForValue(1), cy=scales.y.getPixelForValue(1);
-    // Verde sup-izq
-    ctx.fillStyle='rgba(22,101,52,.08)';  ctx.fillRect(left,top,cx-left,cy-top);
-    // Neutro sup-der
-    ctx.fillStyle='rgba(124,124,158,.05)';ctx.fillRect(cx,top,right-cx,cy-top);
-    // Neutro inf-izq
-    ctx.fillStyle='rgba(124,124,158,.05)';ctx.fillRect(left,cy,cx-left,bottom-cy);
-    // Rojo inf-der
-    ctx.fillStyle='rgba(192,57,43,.07)';  ctx.fillRect(cx,cy,right-cx,bottom-cy);
-    // Líneas de corte
-    ctx.save();
-    ctx.setLineDash([5,4]);ctx.strokeStyle='rgba(124,124,158,.35)';ctx.lineWidth=1.5;
-    ctx.beginPath();ctx.moveTo(cx,top);ctx.lineTo(cx,bottom);ctx.stroke();
-    ctx.beginPath();ctx.moveTo(left,cy);ctx.lineTo(right,cy);ctx.stroke();
-    ctx.restore();
-    // Etiquetas
-    ctx.save();ctx.font='500 10px Fira Code,monospace';
-    ctx.fillStyle='rgba(22,101,52,.55)';  ctx.fillText('ÓPTIMO',   left+10,top+16);
-    ctx.fillStyle='rgba(192,57,43,.55)';  ctx.fillText('CRÍTICO',  cx+10,bottom-8);
-    ctx.fillStyle='rgba(124,124,158,.40)';
-    ctx.fillText('Intermedio',cx+10,top+16);
-    ctx.fillText('Intermedio',left+10,bottom-8);
-    ctx.restore();
-  }
-};
-
-function corr(id, sortedR){
-  if(CH[id]) CH[id].destroy();
-  const src = sortedR || [...R].sort((a,b)=>sortKey(a)-sortKey(b));
-  const n=src.length;
-  const hist=src.slice(0,n-1).map(r=>({x:r.presion,y:r.ratio,lbl:r.label,r}));
-  const last=src[n-1];
-  const ax=src.map(r=>r.presion), ay=src.map(r=>r.ratio);
-  const p=.18;
-  CH[id]=new Chart(document.getElementById(id).getContext('2d'),{
-    type:'scatter',
-    data:{datasets:[
-      {
-        data:hist.map(d=>({x:d.x,y:d.y,lbl:d.lbl,r:d.r})),
-        backgroundColor:'rgba(26,86,219,.70)',
-        borderColor:'rgba(26,86,219,.90)',
-        borderWidth:1.5,pointRadius:8,pointHoverRadius:10,
-      },
-      {
-        data:[{x:last.presion,y:last.ratio,lbl:last.label,r:last}],
-        backgroundColor:'rgba(192,57,43,.88)',
-        borderColor:'rgba(120,30,20,1)',
-        borderWidth:2,pointRadius:11,pointHoverRadius:13,
-      }
-    ]},
-    options:{
-      responsive:true,maintainAspectRatio:false,animation:{duration:300},
-      plugins:{
-        legend:{display:false},
-        tooltip:{
-          callbacks:{label(c){const d=c.raw;const fl=d.r?(d.r.fecha||d.r.label)+' T'+(d.r.letraTurno||'?'):d.lbl;return[`📅 ${fl}`,`Presión: ${(+d.x).toFixed(2)}`,`Ratio: ${(+d.y).toFixed(2)}`]}},
-          backgroundColor:'#1a1a2e',titleColor:'#f5f5fa',
-          bodyColor:'#9090b0',padding:12,cornerRadius:8,
-          bodyFont:{family:'Fira Code',size:11}
-        }
-      },
-      scales:{
-        x:{
-          title:{display:true,text:'Presión de Camas (Espera / Hospitalizados)',
-            color:'#7c7c9e',font:{size:11,family:'Fira Code'},padding:{top:8}},
-          min:Math.max(0,Math.min(...ax)-p),max:Math.max(1.4,Math.max(...ax)+p),
-          grid:{color:'#f0f0f6'},ticks:{color:'#9090b0',font:{size:10,family:'Fira Code'}}
-        },
-        y:{
-          title:{display:true,text:'Ratio Ambulatorio (Atención / Espera)',
-            color:'#7c7c9e',font:{size:11,family:'Fira Code'},padding:{bottom:8}},
-          min:Math.max(0,Math.min(...ay)-p),max:Math.max(1.4,Math.max(...ay)+p),
-          grid:{color:'#f0f0f6'},ticks:{color:'#9090b0',font:{size:10,family:'Fira Code'}}
-        }
-      }
-    },
-    plugins:[QP]
-  });
-}
-
-// ── INIT ─────────────────────────────────────────────────────────
-loadFromCloud();
+updateClock();
+setInterval(updateClock,10000);
 </script>
-
-<footer class="app-footer">
-  <div class="footer-info">UEH · Hospital San José · Subdirección de Gestión Clínica</div>
-  <button class="btn-wipe-footer" onclick="wipeAll()">⚠ Borrar todos los registros</button>
-</footer>
 </body>
 </html>
